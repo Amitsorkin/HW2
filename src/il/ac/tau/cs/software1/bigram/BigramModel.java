@@ -152,30 +152,55 @@ return result;
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { 
-    BufferedWriter writer = new BufferedWriter(new FileWriter(fileName + VOC_FILE_SUFFIX));
-    writer.write(mVocabulary.length + " words");
-    writer.newLine();
-    for ( int i = 0; i<mVocabulary.length; i++) {
-    writer.write(i + "," + mVocabulary[i]);
-    writer.newLine();
-    }
-    writer.close();
-    BufferedWriter writer2 = new BufferedWriter(new FileWriter(fileName + COUNTS_FILE_SUFFIX));
-    for (int i = 0; i<mVocabulary.length; i++) {
-    for (int j = 0; j<mVocabulary.length; j++) {
-    if (mBigramCounts[i][j] > 0) {
-    writer2.write(i + "," + j + ":" + mBigramCounts[i][j]);
-    writer2.newLine();
-    }
-    }
-    }
-    writer2.close();
-    }
+        BufferedWriter writer = new BufferedWriter(new FileWriter(fileName + VOC_FILE_SUFFIX));
+        writer.write(mVocabulary.length + " words");
+        writer.newLine();
+        for ( int i = 0; i<mVocabulary.length; i++) {
+        writer.write(i + "," + mVocabulary[i]);
+        writer.newLine();
+        }
+        writer.close();
+        BufferedWriter writer2 = new BufferedWriter(new FileWriter(fileName + COUNTS_FILE_SUFFIX));
+        for (int i = 0; i<mVocabulary.length; i++) {
+        for (int j = 0; j<mVocabulary.length; j++) {
+        if (mBigramCounts[i][j] > 0) {
+        writer2.write(i + "," + j + ":" + mBigramCounts[i][j]);
+        writer2.newLine();
+        }
+        }
+     }
+        writer2.close();
+     }
     /*
      * @pre: fileName is a legal file path
      */
-    public void loadModel(String fileName) throws IOException { // Question 4
-        // TODO: implement
+    public void loadModel(String fileName) throws IOException { 
+    BufferedReader reader = new BufferedReader(new FileReader(fileName + VOC_FILE_SUFFIX));
+    String line;
+    line = reader.readLine();
+    String[] tokens = line.trim().split("\\s+");
+    int size = Integer.parseInt(tokens[0]);
+    mVocabulary = new String[size];
+    for (int i = 0; i<mVocabulary.length; i++) {
+    line = reader.readLine();
+    String[] line_sep = line.split(",", 2);
+    mVocabulary[i] = line_sep[1];
+    }
+    reader.close();
+    BufferedReader reader2 = new BufferedReader(new FileReader(fileName + COUNTS_FILE_SUFFIX));
+    mBigramCounts = new int[mVocabulary.length][mVocabulary.length];
+    String line2;
+
+    while ((line2 = reader2.readLine()) != null) {
+    String[] parts = line2.split("[,:]");
+
+    int first = Integer.parseInt(parts[0]);
+    int second = Integer.parseInt(parts[1]);
+    int count = Integer.parseInt(parts[2]);
+
+    mBigramCounts[first][second] = count;
+    }   
+    reader2.close();
     }
 
     /*
