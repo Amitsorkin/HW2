@@ -209,9 +209,31 @@ return result;
      * @pre: each two words in the sentence are separated with a single space
      * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
      */
-    public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
+    public boolean isLegalSentence(String sentence) { 
+        if (sentence.isEmpty()) {
+            return true;
+        }
+
+        String[] tokens = sentence.trim().split("\\s+");
+        if (tokens.length == 1) {
+        return findIndex(mVocabulary, tokens[0]) != ELEMENT_NOT_FOUND;
+        }
+        for (int i = 0; i<tokens.length-1; i++) {
+
+        int first_idx = findIndex(mVocabulary, tokens[i]);
+        int sec_idx = findIndex(mVocabulary, tokens[i+1]); 
+        if (first_idx == ELEMENT_NOT_FOUND) {
         return false;
+        }    
+        if (sec_idx == ELEMENT_NOT_FOUND) {
+        return false;
+        } 
+        if (mBigramCounts[first_idx][sec_idx] == 0) {
+        return false;
+        }
+        }
+        return true;
+        
     }
 
     ///////////////////////////////////////////////////////////////////////////
