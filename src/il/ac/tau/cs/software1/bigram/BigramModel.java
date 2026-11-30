@@ -162,7 +162,7 @@ return result;
     writer.close();
     BufferedWriter writer2 = new BufferedWriter(new FileWriter(fileName + COUNTS_FILE_SUFFIX));
     for (int i = 0; i<mVocabulary.length; i++) {
-    for (int j = 0; i<mVocabulary.length; j++) {
+    for (int j = 0; j<mVocabulary.length; j++) {
     if (mBigramCounts[i][j] > 0) {
     writer2.write(i + "," + j + ":" + mBigramCounts[i][j]);
     writer2.newLine();
