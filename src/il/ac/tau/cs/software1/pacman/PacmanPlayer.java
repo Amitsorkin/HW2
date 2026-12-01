@@ -53,7 +53,7 @@ public class PacmanPlayer extends PacmanGameObject {
 	}
 	
 	public InventoryComponent getInventoryComponent() {
-		return InventoryComponent;
+		return inventoryComponent;
 	}
 	
 	public void addScore(int bonus) {
